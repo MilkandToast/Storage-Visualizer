@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Storage Visualizer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>💾 Storage Visualizer</h1>
+      <p class="subtitle">Visualize your disk space usage</p>
+    </header>
+
+    <div class="controls">
+      <div class="control-group">
+        <label for="drive-select">Select Drive/Folder:</label>
+        <select id="drive-select">
+          <option value="">Loading drives...</option>
+        </select>
+      </div>
+      
+      <button id="select-folder-btn" class="btn btn-secondary">
+        📁 Select Custom Folder
+      </button>
+      
+      <button id="scan-btn" class="btn btn-primary" disabled>
+        🔍 Scan Storage
+      </button>
+    </div>
+
+    <div id="loading" class="loading hidden">
+      <div class="spinner"></div>
+      <p>Scanning storage... This may take a moment</p>
+    </div>
+
+    <div id="error" class="error hidden"></div>
+
+    <div id="results" class="results hidden">
+      <div class="storage-overview">
+        <div class="storage-card">
+          <div class="card-label">Total Space</div>
+          <div class="card-value" id="total-space">0 GB</div>
+        </div>
+        <div class="storage-card">
+          <div class="card-label">Used Space</div>
+          <div class="card-value" id="used-space">0 GB</div>
+        </div>
+        <div class="storage-card">
+          <div class="card-label">Free Space</div>
+          <div class="card-value free" id="free-space">0 GB</div>
+        </div>
+      </div>
+
+      <div class="chart-container">
+        <div class="chart-section">
+          <h2>Storage Distribution</h2>
+          <div class="chart-wrapper">
+            <canvas id="storage-chart"></canvas>
+            <div id="chart-tooltip" class="chart-tooltip hidden"></div>
+          </div>
+        </div>
+
+        <div class="legend-section">
+          <h2>Categories</h2>
+          <div id="legend" class="legend"></div>
+        </div>
+      </div>
+
+      <div class="largest-files">
+        <h2>Largest Files (Top 20)</h2>
+        <div id="files-list" class="files-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

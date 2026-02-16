@@ -1,0 +1,16 @@
+{
+  "name": "storage-visualizer",
+  "version": "1.0.0",
+  "description": "A desktop app to visualize storage space usage",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --enable-logging"
+  },
+  "keywords": ["storage", "visualizer", "electron"],
+  "author": "Your Name",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^28.0.0"
+  }
+}
